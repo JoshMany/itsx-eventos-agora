@@ -16,13 +16,35 @@ class ParticipantDashboardController extends Controller
         $participant = Auth::guard('participant')->user();
 
         $registrations = $participant->eventRegistrations()
-            ->with('event')
-            ->latest()
+            ->with(['event.venue', 'event.categories'])
+            ->latest('registered_at')
             ->get();
 
+        $certificates = $participant->certificates()
+            ->with('event')
+            ->latest('generated_at')
+            ->get()
+            ->map(fn ($cert) => [
+                'folio' => $cert->folio,
+                'verification_code' => $cert->verification_code,
+                'generated_at' => $cert->generated_at?->toISOString(),
+                'event_title' => $cert->event?->title,
+                'event_slug' => $cert->event?->slug,
+            ]);
+
         return Inertia::render('participant/dashboard', [
-            'participant' => $participant,
+            'participant' => [
+                'uuid' => $participant->uuid,
+                'type' => $participant->type->value,
+                'first_name' => $participant->first_name,
+                'last_name' => $participant->last_name,
+                'email' => $participant->email,
+                'phone' => $participant->phone,
+                'institution' => $participant->institution,
+                'student_number' => $participant->student_number,
+            ],
             'registrations' => $registrations,
+            'certificates' => $certificates,
         ]);
     }
 }

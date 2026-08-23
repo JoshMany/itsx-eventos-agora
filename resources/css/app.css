@@ -98,20 +98,6 @@
     }
 }
 
-/* ── Animaciones ── */
-@keyframes scroll-x {
-    from {
-        translate: 0;
-    }
-    to {
-        translate: -50%;
-    }
-}
-
-@utility animate-scroll-x {
-    animation: scroll-x var(--marquee-speed, 40s) linear infinite;
-}
-
 @keyframes fade-in-up {
     from {
         opacity: 0;

@@ -68,14 +68,15 @@ export default function NavBar() {
                         </nav>
                     </div>
 
-                    <div className="hidden items-center gap-2 lg:flex">
-                        <Button
+                    <div className="hidden items-center gap-3 lg:flex">
+                        <span
                             onClick={() =>
                                 updateAppearance(isDark ? 'light' : 'dark')
                             }
+                            className="cursor-pointer"
                         >
                             <motion.span
-                                className="relative flex h-8 w-8 items-center justify-center"
+                                className="relative flex aspect-square h-fit items-center justify-center"
                                 whileHover={{ rotate: 30, scale: 1.15 }}
                                 transition={{
                                     type: 'spring',
@@ -84,21 +85,21 @@ export default function NavBar() {
                                 }}
                             >
                                 <Sun
-                                    size={28}
+                                    size={20}
                                     className={`absolute transition-all duration-300 ${isDark ? 'scale-0 rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'}`}
                                 />
                                 <Moon
-                                    size={28}
+                                    size={20}
                                     className={`absolute transition-all duration-300 ${isDark ? 'scale-100 rotate-0 opacity-100' : 'scale-0 -rotate-90 opacity-0'}`}
                                 />
                             </motion.span>
-                        </Button>
+                        </span>
 
                         {!auth.user ? (
                             <>
                                 <Button
                                     variant="ghost"
-                                    className={'text-md'}
+                                    className={'text-md cursor-pointer'}
                                     onClick={() => router.visit(login().url)}
                                 >
                                     Iniciar sesión
@@ -106,14 +107,17 @@ export default function NavBar() {
 
                                 <Button
                                     variant="outline"
-                                    className={'text-md'}
+                                    className={'text-md cursor-pointer'}
                                     onClick={() => router.visit(register().url)}
                                 >
                                     Registrate
                                 </Button>
                             </>
                         ) : (
-                            <Link href="/dashboard" className="text-md">
+                            <Link
+                                href="/dashboard"
+                                className="text-md cursor-pointer"
+                            >
                                 Mi cuenta
                             </Link>
                         )}

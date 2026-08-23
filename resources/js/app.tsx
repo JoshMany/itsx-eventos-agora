@@ -15,6 +15,8 @@ createInertiaApp({
                 return null;
             case name.startsWith('participant/'):
                 return null;
+            case name.startsWith('public/'):
+                return null;
             case name.startsWith('admin/'):
                 return AdminLayout;
             case name === 'auth/login':
